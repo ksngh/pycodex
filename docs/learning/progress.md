@@ -1,6 +1,6 @@
 # 학습 진행
 
-현재 시작 지점은 [Day 0의 단계별 구현 실습](../curriculum/day-00-project-setup.md#8-단계별-구현-실습)이다. 문서 작성 전에는 초기화된 Git 저장소만 있었으며, 아래 구현·검증 상태는 학습자가 실제 실습을 시작하며 갱신한다.
+[Day 0](../curriculum/day-00-project-setup.md)의 실행 검증을 마쳤다. 다음 실습은 [Day 1 · Model Interface](../curriculum/day-01-model-interface.md)다.
 
 | 상태 | 전환 기준 |
 | --- | --- |
@@ -14,7 +14,7 @@
 
 | 날짜 | 상태 | 실습 또는 검증 근거 |
 | --- | --- | --- |
-| [00](../curriculum/day-00-project-setup.md) | IN_PROGRESS | 1단계의 패키지 구조와 Python 3.12.16 실행을 확인했다. 다음은 2단계 CLI 진입점이다. |
+| [00](../curriculum/day-00-project-setup.md) | VERIFIED | `codex/day-00-project-setup`에서 CLI, lockfile, 설치와 import, 테스트 3개를 검증했다. |
 | [01](../curriculum/day-01-model-interface.md) | NOT_STARTED | — |
 | [02](../curriculum/day-02-function-calling.md) | NOT_STARTED | — |
 | [03](../curriculum/day-03-agent-core.md) | NOT_STARTED | — |
@@ -36,6 +36,9 @@
 | 00·1단계 | `uv --version` | 학습자 보고 `0.13.13` | VS Code 통합 터미널 | — |
 | 00·1단계 | `uv python install 3.12`, `uv run --no-project --python 3.12 python --version` | 학습자가 설치 및 실행 성공을 확인함 | VS Code 통합 터미널 | — |
 | 00·1단계 | `pwd`, `ls -l pyproject.toml`, `cp -Rn …` | 초기화 위치를 확인한 뒤 공유 저장소에 초기 파일 6개를 복사했다. 파일 존재 확인 완료 | `pyproject.toml`, `.python-version`, `.gitignore`, `README.md`, `uv.lock`, `src/pycodex/__init__.py` | — |
-| 00·1단계 | `.venv/bin/python --version` | `Python 3.12.16`, 종료 코드 0 | 공유 저장소의 `.venv` | CLI와 테스트는 다음 실습에서 작성 |
+| 00·1단계 | `.venv/bin/python --version` | `Python 3.12.16`, 종료 코드 0 | 공유 저장소의 `.venv` | — |
+| 00·2단계 | `uv run pycodex doctor`, `.venv/bin/pycodex doctor` | 학습자가 첫 명령 성공을 보고했다. 두 번째 실행에서 `ready`, `Python 3.12.16`, 종료 코드 0을 확인했다. | `src/pycodex/cli.py`, `pyproject.toml` | — |
+| 00·3단계 | `uv lock --check --offline`, `uv sync --locked --offline`, `uv run --locked --offline python -c 'import pycodex; print(pycodex.__file__)'` | 모두 종료 코드 0. import 위치는 `src/pycodex/__init__.py` | `uv.lock`, `pyproject.toml`, `src/pycodex/__init__.py` | — |
+| 00·3단계 | `uv run --locked --offline pytest -q`, `uv run --locked --offline pycodex doctor` | `3 passed`. CLI에서 `ready`, `Python 3.12.16`을 출력하고 종료 코드 0 | `tests/test_cli.py`, `src/pycodex/cli.py` | — |
 
 [커리큘럼](../curriculum/README.md)
